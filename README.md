@@ -1,8 +1,8 @@
 # DION Fine Silver Jewellery
 
-A responsive jewellery storefront built with Next.js App Router, TypeScript, Tailwind CSS and Lucide icons, based on the supplied DION design.
+A static, single-page recreation of the supplied DION reference design. Built with Next.js App Router, TypeScript, Tailwind CSS and locally optimized images.
 
-## Development
+## Run locally
 
 ```sh
 npm install
@@ -18,36 +18,37 @@ npm run build
 npm start
 ```
 
-## Project structure
+## Structure
 
-- `src/app`: routes, metadata and responsive design styles
-- `src/components`: interactive storefront
-- `src/lib/catalog.ts`: typed products, collections and informational content
-- `public/images`: supplied branding, hero and reference-derived jewellery artwork
-- `design`: original storefront reference
-- `tests`: browser checks for shopping flows and mobile navigation
+- `src/app`: home route, metadata and responsive styles
+- `src/components/home`: the sections shown in the reference
+- `src/components/layout`: header and footer
+- `src/components/ui`: shared brand and section-heading elements
+- `src/lib/design-data.ts`: static navigation, categories, collections and products
+- `public/images`: logo, hero artwork and optimized reference-derived images
+- `design/reference.jpg`: original design reference
+- `scripts`: asset preparation and responsive visual verification
 
-## Included
+## Design scope
 
-Responsive navigation, collection slides, category filtering, sorting, product search, product details, ring sizing, persistent wishlist, persistent shopping bag, quantity controls, newsletter form, account preview and validated checkout preview. Dialogs support Escape, keyboard focus containment and focus restoration. Reduced motion preferences are respected.
+The page includes the announcement bar, header, hero, benefits strip, eight categories, three curated collections, five best sellers, gifting banner, newsletter appearance and footer. Links navigate within this page. Shopping icons, pagination dots, product arrows and the newsletter appearance are visual elements of the supplied design. The only interactive overlay is the requested mobile/tablet navigation drawer. There are no shopping flows, account forms, checkout, additional authored pages, autoplay or backend integrations.
 
-## Integration boundaries
+The page uses server components, with small client components for the navigation drawer and the initial page introduction. Desktop artwork covers the hero edge to edge; mobile and tablet receive an optimized crop through a responsive picture element. Tablet copy and artwork sit side by side; mobile artwork sits below the copy. Mobile layouts retain all reference content without horizontal page overflow, using a four-column category grid, stacked collections and a two-column product grid.
 
-This is a functional frontend. Checkout, account and newsletter forms are clearly labelled previews; no payment, order, email or account is sent to a backend. Product descriptions and prices are sample catalog data. Social controls explain that official brand profiles are not connected yet. Before launch, connect commerce, authentication, email, live policies and brand social profiles.
-
-Jewellery thumbnails are extracted from the supplied design because original product photographs were not supplied. Replace them with high-resolution catalog assets for production photography quality.
-
-## Verification
+## Checks
 
 ```sh
 npm run typecheck
-npx playwright test
+npm run format:check
+npm run verify:layout
+npm run verify:navigation
+npm run verify:motion
 ```
 
-Browser checks use the installed Microsoft Edge browser.
+The visual verification command requires the development server on port 3000 and the installed Microsoft Edge browser. It checks nine viewport widths between 320px and 1920px, records image/runtime/overflow errors, and saves screenshots in `artifacts/design-review`.
 
-## Audit tools
+To regenerate the image crops from the reference, run `npm run assets:prepare`. Product artwork is extracted from the supplied screenshot; original high-resolution photographs were not supplied.
 
-With the development server running, `npm run audit:ui` checks eleven viewport widths from 320px to 1920px and saves screenshots and results in `artifacts/audit`. `npm run audit:accessibility` runs axe against the home page and shopping dialogs. Run `npm run format:check` to verify source formatting.
+The navigation verification checks eleven widths from 320px to 1920px, all seven menu links, keyboard and backdrop closing, focus restoration, scroll locking and cleanup after resizing. It also checks hero separation, aligned collection links and the left-aligned final mobile product.
 
-The browser suite covers hero fade continuity, catalog sorting, whole-word prefix search, carousel boundaries, keyboard focus, mobile account access, size-guide context, malformed saved data, unavailable browser storage, checkout validation and the branded 404 page. Automated accessibility checks complement the manual screenshot and keyboard review; they do not establish complete accessibility conformance.
+A short DION introduction appears on each full page load or refresh. It exits when the critical hero image and fonts are ready, with a bounded timeout, immediate interaction dismissal and a CSS-only fallback if JavaScript is unavailable. Reduced-motion preferences skip the introduction and content animations. Hover effects are restricted to fine-pointer devices and do not change layout dimensions. Run `npm run verify:motion` to check refresh, slow loading, reduced motion, JavaScript-disabled rendering and hover alignment.

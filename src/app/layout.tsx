@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./hero.css";
+import "./motion.css";
+import PageIntro from "@/components/ui/page-intro";
 
 export const metadata: Metadata = {
   title: "DION | Fine Silver Jewellery",
@@ -12,7 +15,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <PageIntro />
+        {children}
+      </body>
     </html>
   );
 }

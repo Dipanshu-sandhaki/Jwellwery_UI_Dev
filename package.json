@@ -7,8 +7,12 @@
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write src *.ts *.mjs *.json",
-    "format:check": "prettier --check src *.ts *.mjs *.json"
+    "format": "prettier --write src scripts/*.mjs *.ts *.mjs *.json",
+    "format:check": "prettier --check src scripts/*.mjs *.ts *.mjs *.json",
+    "assets:prepare": "node scripts/prepare-assets.mjs",
+    "verify:layout": "node scripts/verify-layout.mjs",
+    "verify:navigation": "node scripts/verify-navigation.mjs",
+    "verify:motion": "node scripts/verify-motion.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -17,7 +21,6 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.56.0",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.0.0",
